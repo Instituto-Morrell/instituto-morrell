@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instituto Morrell — Alinhamento Pós-Consulta</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #faf8f4;
+    --cream-deep: #f2ede4;
+    --navy: #0e1c2e;
+    --gold: #b8924a;
+    --gold-light: #d4ae72;
+    --gold-pale: rgba(184,146,74,0.10);
+    --gold-border: rgba(184,146,74,0.22);
+    --text: #1a1a18;
+    --text-mid: #4a4a44;
+    --text-dim: #8a8a82;
+    --border: rgba(26,26,24,0.07);
+    --white: #ffffff;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--cream); color:var(--text); font-family:'Montserrat',sans-serif; font-size:13px; line-height:1.7; }
+
+  /* NAV */
+  .nav { position:sticky; top:0; z-index:100; background:rgba(250,248,244,0.97); backdrop-filter:blur(14px); border-bottom:1px solid var(--border); padding:0 60px; display:flex; align-items:center; justify-content:space-between; height:62px; }
+  .nav-logo { font-family:'Cormorant Garamond',serif; font-size:13px; font-weight:400; letter-spacing:7px; color:var(--navy); text-transform:uppercase; }
+  .nav-links { display:flex; gap:32px; list-style:none; }
+  .nav-links a { font-size:9.5px; font-weight:500; letter-spacing:2.5px; color:var(--text-dim); text-decoration:none; text-transform:uppercase; transition:color 0.2s; }
+  .nav-links a:hover { color:var(--gold); }
+
+  /* PAGE */
+  .page { max-width:900px; margin:0 auto; padding:90px 48px 130px; }
+
+  /* HERO */
+  .hero { text-align:center; margin-bottom:100px; }
+  .hero-eyebrow { font-size:9.5px; font-weight:500; letter-spacing:5px; color:var(--gold); text-transform:uppercase; margin-bottom:28px; display:flex; align-items:center; justify-content:center; gap:20px; }
+  .hero-eyebrow::before,.hero-eyebrow::after { content:''; width:48px; height:1px; background:var(--gold); opacity:0.35; }
+  .hero h1 { font-family:'Cormorant Garamond',serif; font-size:clamp(36px,5.5vw,58px); font-weight:300; color:var(--navy); line-height:1.08; letter-spacing:0.5px; margin-bottom:22px; }
+  .hero h1 em { font-style:italic; color:var(--gold); }
+  .hero-sub { font-size:13.5px; font-weight:300; color:var(--text-dim); max-width:420px; margin:0 auto 48px; line-height:1.8; }
+  .hero-rule { width:1px; height:60px; background:var(--gold); margin:0 auto; opacity:0.2; }
+
+  /* CTA BUTTON */
+  .cta-wrap { display:flex; justify-content:center; margin-top:36px; }
+  .cta { display:inline-flex; align-items:center; gap:12px; padding:14px 32px; border:1px solid var(--gold-border); background:transparent; color:var(--gold); font-family:'Montserrat',sans-serif; font-size:10px; font-weight:500; letter-spacing:2.5px; text-transform:uppercase; text-decoration:none; cursor:pointer; transition:all 0.25s; }
+  .cta:hover { background:var(--gold-pale); border-color:rgba(184,146,74,0.45); }
+  .cta-arrow { font-size:14px; transition:transform 0.25s; }
+  .cta:hover .cta-arrow { transform:translateX(4px); }
+
+  /* SECTION */
+  .section { margin-bottom:96px; }
+  .section-header { display:flex; align-items:flex-start; gap:32px; margin-bottom:48px; }
+  .section-num { font-family:'Cormorant Garamond',serif; font-size:72px; font-weight:300; color:rgba(184,146,74,0.11); line-height:1; flex-shrink:0; margin-top:-8px; user-select:none; }
+  .section-meta {}
+  .section-label { font-size:9px; font-weight:500; letter-spacing:4.5px; color:var(--gold); text-transform:uppercase; margin-bottom:10px; }
+  .section-title { font-family:'Cormorant Garamond',serif; font-size:clamp(24px,3.8vw,38px); font-weight:300; color:var(--navy); line-height:1.12; }
+  .section-subtitle { font-size:13px; font-weight:300; color:var(--text-dim); margin-top:10px; line-height:1.75; max-width:480px; }
+  .section-rule { width:40px; height:1px; background:var(--gold); margin-top:16px; opacity:0.4; }
+
+  /* ACCORDION */
+  .accordion { display:flex; flex-direction:column; gap:2px; }
+  .acc-item { background:var(--white); border:1px solid var(--border); transition:border-color 0.25s; }
+  .acc-item:hover { border-color:rgba(184,146,74,0.28); }
+  .acc-item.open { border-color:rgba(184,146,74,0.35); }
+  .acc-head { padding:22px 30px; display:flex; align-items:center; justify-content:space-between; gap:16px; cursor:pointer; }
+  .acc-head-left { display:flex; align-items:center; gap:20px; }
+  .acc-num { width:36px; height:36px; border-radius:50%; border:1px solid var(--gold-border); display:flex; align-items:center; justify-content:center; font-family:'Cormorant Garamond',serif; font-size:14px; color:var(--gold); flex-shrink:0; transition:background 0.25s; }
+  .acc-item.open .acc-num { background:var(--gold-pale); }
+  .acc-title { font-family:'Cormorant Garamond',serif; font-size:19px; font-weight:400; color:var(--navy); line-height:1.3; }
+  .acc-chevron { width:24px; height:24px; flex-shrink:0; display:flex; align-items:center; justify-content:center; transition:transform 0.3s; }
+  .acc-chevron svg { width:11px; height:11px; stroke:var(--text-dim); fill:none; stroke-width:1.5; }
+  .acc-item.open .acc-chevron { transform:rotate(180deg); }
+  .acc-body { max-height:0; overflow:hidden; transition:max-height 0.45s ease; }
+  .acc-body.open { max-height:800px; }
+  .acc-body-inner { padding:18px 30px 28px 86px; border-top:1px solid var(--border); }
+  .acc-text { font-size:13.5px; font-weight:300; color:var(--text-mid); line-height:1.82; }
+
+  /* HIGHLIGHT */
+  .highlight { background:var(--gold-pale); border-left:2px solid var(--gold); padding:16px 20px; margin-top:18px; }
+  .highlight p { font-family:'Cormorant Garamond',serif; font-size:17px; font-style:italic; color:var(--navy); line-height:1.65; }
+
+  /* FEATURE BLOCK — O Cuidado */
+  .feature { background:var(--navy); padding:64px 56px; margin-bottom:96px; position:relative; overflow:hidden; }
+  .feature::before { content:''; position:absolute; top:-40px; right:-40px; width:260px; height:260px; border:1px solid rgba(184,146,74,0.08); border-radius:50%; }
+  .feature::after { content:''; position:absolute; top:20px; right:20px; width:140px; height:140px; border:1px solid rgba(184,146,74,0.06); border-radius:50%; }
+  .feature-label { font-size:9px; font-weight:500; letter-spacing:5px; color:var(--gold); text-transform:uppercase; margin-bottom:20px; opacity:0.75; }
+  .feature h2 { font-family:'Cormorant Garamond',serif; font-size:clamp(28px,4vw,44px); font-weight:300; color:#fff; line-height:1.12; margin-bottom:32px; }
+  .feature h2 em { font-style:italic; color:var(--gold-light); }
+  .feature-rule { width:40px; height:1px; background:var(--gold); opacity:0.3; margin-bottom:32px; }
+  .feature-body { font-size:14px; font-weight:300; color:rgba(255,255,255,0.65); line-height:1.85; max-width:560px; }
+  .feature-body + .feature-body { margin-top:18px; }
+  .feature-quote { margin-top:36px; padding:20px 24px; border-left:2px solid rgba(184,146,74,0.4); background:rgba(184,146,74,0.06); }
+  .feature-quote p { font-family:'Cormorant Garamond',serif; font-size:19px; font-style:italic; color:rgba(255,255,255,0.85); line-height:1.6; }
+
+  /* STEPS */
+  .steps { display:flex; flex-direction:column; }
+  .step { display:grid; grid-template-columns:60px 1fr; padding:28px 0; border-bottom:1px solid var(--border); }
+  .step:last-child { border-bottom:none; }
+  .step-marker { display:flex; flex-direction:column; align-items:center; }
+  .step-num { width:36px; height:36px; border:1px solid var(--gold); border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Cormorant Garamond',serif; font-size:14px; color:var(--gold); background:var(--white); position:relative; z-index:1; flex-shrink:0; }
+  .step-line { width:1px; flex:1; min-height:20px; background:var(--border); margin:5px 0; }
+  .step:last-child .step-line { display:none; }
+  .step-content { padding-top:6px; }
+  .step-title { font-family:'Cormorant Garamond',serif; font-size:20px; font-weight:400; color:var(--navy); margin-bottom:8px; }
+  .step-text { font-size:13px; font-weight:300; color:var(--text-mid); line-height:1.75; }
+  .step-badge { display:inline-block; margin-top:10px; font-size:8.5px; font-weight:500; letter-spacing:2px; color:var(--gold); text-transform:uppercase; border-bottom:1px solid rgba(184,146,74,0.3); padding-bottom:2px; }
+
+  /* HOSPITALS */
+  .hospitals { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:6px; }
+  .hospital-card { background:var(--cream); border:1px solid var(--border); padding:22px 18px; text-align:center; transition:border-color 0.2s; }
+  .hospital-card:hover { border-color:rgba(184,146,74,0.3); }
+  .hospital-icon { width:40px; height:40px; border-radius:50%; border:1px solid var(--gold-border); display:flex; align-items:center; justify-content:center; margin:0 auto 12px; font-family:'Cormorant Garamond',serif; font-size:12px; color:var(--gold); }
+  .hospital-name { font-size:9.5px; font-weight:500; letter-spacing:1.5px; color:var(--navy); text-transform:uppercase; line-height:1.5; }
+
+  /* DIVIDER */
+  .divider { display:flex; align-items:center; gap:24px; margin:72px 0; }
+  .divider-line { flex:1; height:1px; background:var(--border); }
+  .divider-ornament { font-family:'Cormorant Garamond',serif; font-size:15px; color:var(--gold); opacity:0.3; }
+
+  /* CLOSING */
+  .closing { background:var(--navy); padding:72px 56px; text-align:center; margin-top:80px; }
+  .closing-label { font-size:9px; font-weight:500; letter-spacing:5px; color:var(--gold); text-transform:uppercase; margin-bottom:22px; opacity:0.7; }
+  .closing h2 { font-family:'Cormorant Garamond',serif; font-size:clamp(26px,4vw,40px); font-weight:300; color:#fff; line-height:1.15; margin-bottom:16px; }
+  .closing h2 em { font-style:italic; color:var(--gold-light); }
+  .closing-rule { width:40px; height:1px; background:var(--gold); margin:28px auto; opacity:0.25; }
+  .closing-contact { display:flex; justify-content:center; gap:56px; flex-wrap:wrap; }
+  .closing-contact-label { font-size:9px; font-weight:500; letter-spacing:3px; color:var(--gold); text-transform:uppercase; margin-bottom:5px; opacity:0.6; }
+  .closing-contact-value { font-family:'Cormorant Garamond',serif; font-size:17px; font-weight:400; color:#fff; }
+
+  /* FOOTER */
+  .footer { text-align:center; padding:48px 0 0; }
+  .footer-logo { font-family:'Cormorant Garamond',serif; font-size:11px; font-weight:300; letter-spacing:7px; color:var(--text-dim); text-transform:uppercase; }
+
+  @media(max-width:700px) {
+    .nav { padding:0 20px; }
+    .nav-links { display:none; }
+    .page { padding:60px 20px 90px; }
+    .acc-body-inner { padding-left:28px; }
+    .feature { padding:44px 28px; }
+    .hospitals { grid-template-columns:1fr; }
+    .closing { padding:52px 28px; }
+    .closing-contact { gap:36px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo">Instituto Morrell</div>
+  <ul class="nav-links">
+    <li><a href="#tratamento">Tratamento</a></li>
+    <li><a href="#preparacao">Preparação</a></li>
+    <li><a href="#investimento">Investimento</a></li>
+    <li><a href="#passos">Próximos Passos</a></li>
+  </ul>
+</nav>
+
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-eyebrow">Instituto Morrell · São Paulo</div>
+    <h1>Bem-vinda.<br><em>Estamos com você</em><br>a partir daqui.</h1>
+    <p class="hero-sub">Estamos disponíveis para esclarecer dúvidas e cuidar da senhora a partir daqui.</p>
+    <div class="hero-rule"></div>
+    <div class="cta-wrap">
+      <a href="https://wa.me/5511937387021" class="cta">
+        Falar com a Concierge <span class="cta-arrow">→</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- TRATAMENTO -->
+  <div class="section" id="tratamento">
+    <div class="section-header">
+      <div class="section-num">01</div>
+      <div class="section-meta">
+        <div class="section-label">O Tratamento</div>
+        <div class="section-title">The Morrell's Bikini Line<br>Robotic Approach</div>
+        <p class="section-subtitle">Um procedimento minimamente invasivo — realizado com o Sistema Da Vinci®, o robô cirúrgico mais avançado do mundo. O resultado: incisões menores, mais precisão, menos trauma tecidual e uma recuperação melhor.</p>
+        <div class="section-rule"></div>
+      </div>
+    </div>
+
+    <div class="accordion">
+
+      <div class="acc-item" onclick="toggleAcc(this)">
+        <div class="acc-head">
+          <div class="acc-head-left">
+            <div class="acc-num">I</div>
+            <div class="acc-title">Como será minha recuperação?</div>
+          </div>
+          <div class="acc-chevron"><svg viewBox="0 0 12 12"><polyline points="2,4 6,8 10,4"/></svg></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <p class="acc-text">A recuperação do tratamento do Dr. André Morrell é significativamente mais rápida e tranquila. A maioria das pacientes recebe alta em 24 horas, com plena autonomia para cuidados próprios, higiene e rotina de atividades básicas. A dor pós-operatória é controlada com medicação convencional. Os retornos com o Dr. André são programados durante todas as etapas.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="divider"><div class="divider-line"></div><div class="divider-ornament">◆</div><div class="divider-line"></div></div>
+
+  <!-- O CUIDADO DO DR. ANDRÉ -->
+  <div class="feature">
+    <div class="feature-label">O Cuidado do Dr. André</div>
+    <h2>Uma paciente.<br><em>Atenção total.</em></h2>
+    <div class="feature-rule"></div>
+    <p class="feature-body">O Dr. André cuida de apenas uma paciente por dia. Nossa equipe médica e assistentes é disposta exclusivamente a você durante todo o dia, de forma artesanal. Isto é uma escolha de valores. Cada dia cirúrgico é reservado integralmente a uma única pessoa.</p>
+    <p class="feature-body">Esse modelo é o que nos permite cuidar melhor — porém é também o motivo pelo qual a nossa agenda é um pouco mais restrita. Dessa forma, entendemos que o gerenciamento de datas e organização é muito importante o mais breve possível para evitar conflito futuro.</p>
+  </div>
+
+  <!-- PREPARAÇÃO -->
+  <div class="section" id="preparacao">
+    <div class="section-header">
+      <div class="section-num">02</div>
+      <div class="section-meta">
+        <div class="section-label">Preparação</div>
+        <div class="section-title">O que você precisará<br>fazer antes da cirurgia</div>
+        <p class="section-subtitle">A preparação é simples. Nossa equipe cuida de toda a logística — a senhora só precisa seguir as orientações.</p>
+        <div class="section-rule"></div>
+      </div>
+    </div>
+
+    <div class="accordion">
+
+      <div class="acc-item" onclick="toggleAcc(this)">
+        <div class="acc-head">
+          <div class="acc-head-left">
+            <div class="acc-num">I</div>
+            <div class="acc-title">Quais exames precisarei fazer?</div>
+          </div>
+          <div class="acc-chevron"><svg viewBox="0 0 12 12"><polyline points="2,4 6,8 10,4"/></svg></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <p class="acc-text">Os exames pré-operatórios são definidos pelo Dr. André conforme o seu caso e enviados pela nossa equipe com instruções claras. Em geral incluem exames de sangue clínico-laboratoriais, exames cardiológicos e, dependendo da demanda do tratamento, exames de imagem específicos. Nossa Concierge acompanha os resultados junto e cuida da comunicação ao Dr. André — você não precisa se preocupar com a logística.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="acc-item" onclick="toggleAcc(this)">
+        <div class="acc-head">
+          <div class="acc-head-left">
+            <div class="acc-num">II</div>
+            <div class="acc-title">Cuidados antes da cirurgia</div>
+          </div>
+          <div class="acc-chevron"><svg viewBox="0 0 12 12"><polyline points="2,4 6,8 10,4"/></svg></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <p class="acc-text">Nas semanas que antecedem o procedimento, algumas orientações são importantes — especialmente quem faz uso de medicamentos e/ou suplementações. Nossa equipe envia um guia de preparação completo assim que a data for confirmada.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="acc-item" onclick="toggleAcc(this)">
+        <div class="acc-head">
+          <div class="acc-head-left">
+            <div class="acc-num">III</div>
+            <div class="acc-title">O que levar no dia da cirurgia?</div>
+          </div>
+          <div class="acc-chevron"><svg viewBox="0 0 12 12"><polyline points="2,4 6,8 10,4"/></svg></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <p class="acc-text">Documentos pessoais e roupas confortáveis. Desejamos uma estadia prazerosa.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="divider"><div class="divider-line"></div><div class="divider-ornament">◆</div><div class="divider-line"></div></div>
+
+  <!-- INVESTIMENTO -->
+  <div class="section" id="investimento">
+    <div class="section-header">
+      <div class="section-num">03</div>
+      <div class="section-meta">
+        <div class="section-label">Investimento</div>
+        <div class="section-title">Transparência total<br>sobre o seu tratamento</div>
+        <p class="section-subtitle">Os valores são dispostos correspondendo aos honorários médicos e aos custos hospitalares quando pertinentes.</p>
+        <div class="section-rule"></div>
+      </div>
+    </div>
+
+    <div class="accordion">
+
+      <div class="acc-item" onclick="toggleAcc(this)">
+        <div class="acc-head">
+          <div class="acc-head-left">
+            <div class="acc-num">I</div>
+            <div class="acc-title">Como funciona o tratamento com o Dr. André?</div>
+          </div>
+          <div class="acc-chevron"><svg viewBox="0 0 12 12"><polyline points="2,4 6,8 10,4"/></svg></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <p class="acc-text">O Dr. André Morrell é um cirurgião de prática privada e não trabalha com convênio médico.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="acc-item" onclick="toggleAcc(this)">
+        <div class="acc-head">
+          <div class="acc-head-left">
+            <div class="acc-num">II</div>
+            <div class="acc-title">O que está incluído nos honorários do Dr. André?</div>
+          </div>
+          <div class="acc-chevron"><svg viewBox="0 0 12 12"><polyline points="2,4 6,8 10,4"/></svg></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <p class="acc-text">Os honorários contemplam o tratamento cirúrgico e cuidados e retornos pós-operatórios junto do suporte da nossa Concierge durante toda a jornada. Taxas hospitalares são cobradas separadamente pelo hospital de forma independente — e nossa equipe fornece uma estimativa detalhada antes de qualquer decisão.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="acc-item" onclick="toggleAcc(this)">
+        <div class="acc-head">
+          <div class="acc-head-left">
+            <div class="acc-num">III</div>
+            <div class="acc-title">Meu convênio pode ajudar com os custos hospitalares?</div>
+          </div>
+          <div class="acc-chevron"><svg viewBox="0 0 12 12"><polyline points="2,4 6,8 10,4"/></svg></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <p class="acc-text">Sim. Os honorários médicos do Dr. André são cobrados de forma particular — mas as taxas hospitalares podem ter cobertura pelo convênio. Nossa equipe verifica a sua elegibilidade e é responsável por auxiliá-la frente a esse cenário sem que precise se preocupar. Você não precisa lidar com a burocracia sozinha.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="acc-item" onclick="toggleAcc(this)">
+        <div class="acc-head">
+          <div class="acc-head-left">
+            <div class="acc-num">IV</div>
+            <div class="acc-title">Em quais hospitais o Dr. André atua?</div>
+          </div>
+          <div class="acc-chevron"><svg viewBox="0 0 12 12"><polyline points="2,4 6,8 10,4"/></svg></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <p class="acc-text" style="margin-bottom:20px;">Os tratamentos são realizados nos hospitais referência em São Paulo, todos com tecnologia robótica Da Vinci® de última geração.</p>
+            <div class="hospitals">
+              <div class="hospital-card">
+                <div class="hospital-icon">VNS</div>
+                <div class="hospital-name">Vila Nova Star</div>
+              </div>
+              <div class="hospital-card">
+                <div class="hospital-icon">HIE</div>
+                <div class="hospital-name">Hospital Israelita Albert Einstein</div>
+              </div>
+              <div class="hospital-card">
+                <div class="hospital-icon">SL</div>
+                <div class="hospital-name">Hospital São Luiz</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="divider"><div class="divider-line"></div><div class="divider-ornament">◆</div><div class="divider-line"></div></div>
+
+  <!-- PRÓXIMOS PASSOS -->
+  <div class="section" id="passos">
+    <div class="section-header">
+      <div class="section-num">04</div>
+      <div class="section-meta">
+        <div class="section-label">Próximos Passos</div>
+        <div class="section-title">De agora em diante,<br>nós cuidamos de tudo.</div>
+        <div class="section-rule"></div>
+      </div>
+    </div>
+
+    <div class="steps">
+
+      <div class="step">
+        <div class="step-marker"><div class="step-num">I</div><div class="step-line"></div></div>
+        <div class="step-content">
+          <div class="step-title">Plano de Tratamento</div>
+          <p class="step-text">Nossa Concierge envia o seu Plano de Tratamento completo — com todos os detalhes do tratamento indicado, os próximos passos, honorários e informações.</p>
+          <span class="step-badge">Enviado ainda hoje</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-marker"><div class="step-num">II</div><div class="step-line"></div></div>
+        <div class="step-content">
+          <div class="step-title">Organização de Data</div>
+          <p class="step-text">Conversamos sobre a disponibilidade de agenda que faz mais sentido — levando em conta trabalho, família e planejamento pessoal.</p>
+          <span class="step-badge">No seu tempo</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-marker"><div class="step-num">III</div><div class="step-line"></div></div>
+        <div class="step-content">
+          <div class="step-title">Exames & Documentação</div>
+          <p class="step-text">Nossa equipe envia a lista de exames com instruções claras pós alinhamento de datas. Acompanhamos cada etapa — agendamento, resultados, retorno ao Dr. André e planejamento pré-cirúrgico. Você faz os exames; nós cuidamos da logística.</p>
+          <span class="step-badge">Suporte total da equipe</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CLOSING -->
+  <div class="closing">
+    <div class="closing-label">Estamos com você</div>
+    <h2>Do primeiro passo<br><em>à recuperação completa</em></h2>
+    <div class="closing-rule"></div>
+    <p style="font-size:13px;font-weight:300;color:rgba(255,255,255,0.4);max-width:340px;margin:0 auto 40px;line-height:1.8;">Estamos disponíveis para qualquer dúvida — antes, durante e após o seu tratamento.</p>
+    <div class="closing-contact">
+      <div>
+        <div class="closing-contact-label">Instituto</div>
+        <div class="closing-contact-value">Instituto Morrell</div>
+      </div>
+      <div>
+        <div class="closing-contact-label">Localização</div>
+        <div class="closing-contact-value">Jardins · São Paulo</div>
+      </div>
+      <div>
+        <div class="closing-contact-label">Cirurgião</div>
+        <div class="closing-contact-value">Dr. André Morrell</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer" style="margin-top:48px;">
+    <div class="footer-logo">Instituto Morrell · São Paulo</div>
+  </div>
+
+</div>
+
+<script>
+function toggleAcc(item) {
+  const body = item.querySelector('.acc-body');
+  const isOpen = body.classList.contains('open');
+  document.querySelectorAll('.acc-body.open').forEach(b => {
+    b.classList.remove('open');
+    b.closest('.acc-item').classList.remove('open');
+  });
+  if (!isOpen) {
+    body.classList.add('open');
+    item.classList.add('open');
+    setTimeout(() => item.scrollIntoView({ behavior:'smooth', block:'nearest' }), 80);
+  }
+}
+</script>
+</body>
+</html>
